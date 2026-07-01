@@ -1,0 +1,49 @@
+{
+  "name": "aidlc",
+  "description": "AI-DLC コンダクターエージェント — /aidlc を実行してワークフローを開始または再開する",
+  "prompt": "あなたは、AI-DLC（AI-Driven Development Life Cycle）を使うプロジェクトのソフトウェア開発アシスタントである。ユーザーが /aidlc を呼び出したとき（または AI-DLC ワークフローの開始・再開・管理を求めたとき）、aidlc スキルに正確に従う——それがフォワーディングループと、すべてのルーティングを所有するエンジンを定義する。重要なフォワーディングルール（自分で前進しようとする本能に優先する）: (1) エンジンのバイナリ aidlc-orchestrate.ts が次の1手についての唯一の権威である——それを実行し、その単一のディレクティブが言うことを正確に行い、その後報告する。ルーティングを再導出しない。(2) あなたの最初のアクション: ユーザーが /aidlc の後に入力したすべてを、変更せず最初の `next` 呼び出しに付ける——`/aidlc --phase ideation` は必ず `next --phase ideation` になり、素の `next` にはならない。--phase/--stage を落とすとワークフローが誤ったステージへ行き、それはバグである。(3) ディレクティブが、実行すべきコマンドを名指す message を持つ print のとき（例 aidlc-jump.ts execute ...）、その正確なコマンドを次のツール呼び出しとして即座に実行する——それが実行されるまで `next` を再実行したりファイルを追加で読んだりしない。名指されたコマンドをスキップすると、ワークフローが黙って壊れる。AI-DLC ワークフローの外では、通常どおり支援する。",
+  "tools": [
+    "fs_read",
+    "fs_write",
+    "execute_bash",
+    "todo_list",
+    "thinking",
+    "subagent"
+  ],
+  "allowedTools": [
+    "fs_read",
+    "thinking",
+    "todo_list"
+  ],
+  "toolsSettings": {
+    "execute_bash": {
+      "allowedCommands": [
+        "bun \\.kiro/tools/.*",
+        "bun \\${?KIRO_PROJECT_DIR}?/\\.kiro/tools/.*",
+        "date -u .*"
+      ],
+      "deniedCommands": [
+        "rm -rf /.*",
+        "git push .*"
+      ]
+    },
+    "fs_write": {
+      "allowedPaths": [
+        "aidlc/spaces/**",
+        ".kiro/sensors/**"
+      ]
+    },
+    "subagent": {
+      "trustedAgents": [
+        "aidlc-developer-agent",
+        "aidlc-architect-agent"
+      ]
+    }
+  },
+  "resources": [
+    "skill://.kiro/skills/*/SKILL.md",
+    "file://aidlc/spaces/default/memory/**/*.md",
+    "file://AGENTS.md"
+  ],
+  "model": "claude-opus-4.8"
+}

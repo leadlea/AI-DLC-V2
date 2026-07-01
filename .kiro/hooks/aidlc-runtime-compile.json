@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "aidlc-runtime-compile",
+      "description": "Dispatches runtime graph compile after transition-class tool calls.",
+      "trigger": "PostToolUse",
+      "matcher": "^(execute_bash|execute_pwsh|control_bash_process|control_pwsh_process|list_processes|get_process_output)$",
+      "action": {
+        "type": "command",
+        "command": "bun .kiro/hooks/aidlc-kiro-adapter.ts runtime-compile"
+      },
+      "enabled": false
+    }
+  ]
+}

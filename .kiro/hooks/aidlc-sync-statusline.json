@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "aidlc-sync-statusline",
+      "description": "Syncs aidlc-state.md on spec task status transitions.",
+      "trigger": "PostToolUse",
+      "matcher": "^(user_input|task_list|task_get|task_update|analyze_requirements|verify_requirements|update_pbt_status|code_to_spec|prework|c2s_list_packages|c2s_list_modules|c2s_list_functions|c2s_describe_module|c2s_describe_function|c2s_traverse_modules|c2s_traverse_functions)$",
+      "action": {
+        "type": "command",
+        "command": "bun .kiro/hooks/aidlc-kiro-adapter.ts state-sync"
+      },
+      "enabled": false
+    }
+  ]
+}
